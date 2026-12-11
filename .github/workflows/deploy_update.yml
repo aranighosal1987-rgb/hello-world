@@ -15,11 +15,18 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
       
-      - name: upload artifacts
+      - name: Verify application files
+        run: |
+          pwd
+          ls -la
+          ls -la pythoncode/
+      
+      - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
           name: dist-files
-          path: ./dist
+          path: ./pythoncode/
+          if-no-files-found: error
 
       - name: Install oc CLI
         run: |
