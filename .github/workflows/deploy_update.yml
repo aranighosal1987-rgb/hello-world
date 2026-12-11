@@ -43,6 +43,15 @@ jobs:
       - name: Switch Project
         run: oc project ${{ secrets.OPENSHIFT_NAMESPACE }}
 
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: dist-files
+          path: ./dist
+      
+      - name: Verify downloaded files
+        run: ls -la ./dist
+      
       # ✅ Check if app exists
       - name: Check if app exists
         id: check_app
