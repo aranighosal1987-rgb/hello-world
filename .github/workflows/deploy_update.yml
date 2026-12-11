@@ -14,6 +14,12 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+      
+      - name: upload artifacts
+        uses: actions/upload-artifacts@v4
+        with:
+          name: dist-files
+          path: dist
 
       - name: Install oc CLI
         run: |
